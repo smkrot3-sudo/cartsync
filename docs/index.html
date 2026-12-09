@@ -687,6 +687,53 @@ body[data-screen="lists"] .sec-h{color:var(--fg)}
 [dir="ltr"] .flip-rtl{transform:scaleX(-1)}
 .pad .item.ro{padding-inline-start:60px}
 @media (max-width:360px){.avatar{width:26px;height:26px;font-size:.75rem}}
+/* quick-add drawer: suggested products by category, tap to add */
+.fab-sugg{position:fixed;inset-inline-start:max(16px,calc((100vw - 560px) / 2 + 16px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--accent-soft);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;font-size:.95rem;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+.fab-sugg .e,.fab-sugg .dots{font-family:var(--emoji)}
+.fab-sugg .e{font-size:1.15rem} .fab-sugg .dots{font-size:.92rem;opacity:.9;letter-spacing:1px}
+#view-main.readonly .fab-sugg,body.item-dragging .fab-sugg,body.shop-mode .fab-sugg{display:none}
+.sheet.sugg-sheet{height:min(64vh,620px);max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.sg-grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:8px auto 2px;flex:none}
+.sg-top{display:flex;align-items:center;gap:10px;padding:4px 16px 8px;flex:none}
+.sg-top h3{margin:0;font-size:1.12rem;flex:1;display:flex;align-items:center;gap:6px}
+.sg-top h3 .e{font-family:var(--emoji)}
+.sg-done{border:0;border-radius:999px;padding:9px 16px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.sg-search{margin:0 16px 8px;flex:none;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:0 12px}
+.sg-search input{flex:1;border:0;background:transparent;color:var(--fg);font:inherit;font-size:1rem;padding:10px 0;outline:none;min-width:0;box-shadow:none}
+.sg-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 16px 10px;flex:none;scrollbar-width:none}
+.sg-tabs::-webkit-scrollbar{display:none}
+.sg-tab{--h:150;flex:none;display:flex;align-items:center;gap:5px;border-radius:999px;padding:7px 12px;font:inherit;font-size:.88rem;font-weight:600;background:hsl(var(--h) 60% 94%);color:hsl(var(--h) 45% 30%);border:1.5px solid transparent;white-space:nowrap;cursor:pointer}
+.sg-tab .e{font-family:var(--emoji);font-size:1.05rem}
+.sg-tab.on{border-color:hsl(var(--h) 50% 45%);background:hsl(var(--h) 65% 88%)}
+.sg-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 12px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.sg-sec h4{display:flex;align-items:center;gap:6px;margin:12px 4px 8px;font-size:.98rem}
+.sg-sec h4 .e{font-family:var(--emoji);font-size:1.2rem}
+.sg-sec h4 small{font-weight:400;color:var(--muted);font-size:.78rem;margin-inline-start:auto}
+.sg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sg-tile{--h:150;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px 8px;border-radius:16px;background:hsl(var(--h) 60% 97%);border:1.5px solid hsl(var(--h) 40% 90%);font:inherit;font-size:.82rem;font-weight:600;color:var(--fg);text-align:center;line-height:1.15;cursor:pointer;transition:transform .12s ease}
+.sg-tile:active{transform:scale(.94)}
+.sg-tile .em{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--emoji);font-size:1.55rem;background:hsl(var(--h) 75% 90%)}
+.sg-tile .plus{position:absolute;top:5px;inset-inline-start:5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:800;background:var(--surface);color:hsl(var(--h) 50% 35%);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sg-tile.added{border-color:var(--accent);background:var(--accent-soft)}
+.sg-tile.added .plus{background:var(--accent);color:var(--accent-ink)}
+.sg-tile.inlist{opacity:.5}
+.sg-tile.inlist .plus{background:transparent;box-shadow:none;color:var(--muted)}
+.sg-tile .cnt{position:absolute;top:4px;inset-inline-end:5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#E9A23B;color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center}
+.sg-tile.pop{animation:sgpop .35s ease}
+@keyframes sgpop{40%{transform:scale(1.1)}}
+.sg-empty{color:var(--muted);text-align:center;padding:24px 8px;font-size:.92rem}
+:root[data-theme="dark"] .sg-tab{background:hsl(var(--h) 30% 20%);color:hsl(var(--h) 70% 82%)}
+:root[data-theme="dark"] .sg-tab.on{background:hsl(var(--h) 38% 28%);border-color:hsl(var(--h) 60% 60%)}
+:root[data-theme="dark"] .sg-tile{background:hsl(var(--h) 22% 15%);border-color:hsl(var(--h) 25% 24%)}
+:root[data-theme="dark"] .sg-tile .em{background:hsl(var(--h) 40% 25%)}
+:root[data-theme="dark"] .sg-tile.added{background:var(--accent-soft);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .sg-tab{background:hsl(var(--h) 30% 20%);color:hsl(var(--h) 70% 82%)}
+:root:not([data-theme="light"]) .sg-tab.on{background:hsl(var(--h) 38% 28%);border-color:hsl(var(--h) 60% 60%)}
+:root:not([data-theme="light"]) .sg-tile{background:hsl(var(--h) 22% 15%);border-color:hsl(var(--h) 25% 24%)}
+:root:not([data-theme="light"]) .sg-tile .em{background:hsl(var(--h) 40% 25%)}
+:root:not([data-theme="light"]) .sg-tile.added{background:var(--accent-soft);border-color:var(--accent)}
+}
 </style>
 </head>
 <body>
@@ -860,6 +907,7 @@ body[data-screen="lists"] .sec-h{color:var(--fg)}
     <button class="btn ghost wide" id="list-finish" hidden>✅ סיום קניות</button>
 
     <button class="fab" id="fab-add" aria-label="הוסף לרשימה"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span class="fab-label" id="fab-add-label"></span></button>
+    <button class="fab-sugg" id="fab-sugg" type="button"><span class="e" aria-hidden="true">🧺</span><span id="fab-sugg-label">הצעות</span><span class="dots" aria-hidden="true">🥦🥛🍞</span></button>
   </section>
 
   <nav class="tabbar" id="tabbar" hidden>
@@ -941,6 +989,7 @@ he: {
   collectedN:'אסף/ה {n}', whoCollected:'מי אסף הכי הרבה', soundLabel:'צלילים ורטט בסימון', soundOn:'מופעל', soundOff:'כבוי',
   hol_rh:'ראש השנה', hol_sukkot:'סוכות', hol_hanukkah:'חנוכה', hol_tubishvat:'ט״ו בשבט', hol_purim:'פורים', hol_pesach:'פסח', hol_shavuot:'שבועות',
   holToday:'היום!', holTomorrow:'מחר', holInDays:'בעוד {n} ימים', usualH:'אולי חסר? בדרך כלל קונים:', usualDays:'{n} ימים', suggestH:'הצעות מהירות',
+  suggBtn:'הצעות', suggTitle:'הוספה מהירה', suggSearch:'חיפוש מוצר…', suggFav:'בשבילך', suggFavNote:'לפי מה שאתם קונים', suggDone:'סיום', suggDoneN:'סיום · נוספו {n}', suggMore:'{t}: עכשיו {n}', suggOnList:'כבר ברשימה',
   storeOrderNote:'🧭 הקטגוריות מסודרות לפי הסדר שבו אתם עוברים בסופר', addedN:'נוספו {n} מוצרים', requestedN:'נשלחו {n} בקשות', nothingNew:'הכל כבר ברשימה',
   voiceBtn:'הוספה בקול', voiceListening:'🎤 מקשיב... אפשר לומר כמה מוצרים, למשל: חלב, שתי עגבניות וגבינה צהובה', voiceNothing:'לא שמעתי מוצרים. אפשר לנסות שוב', voiceAddN:'להוסיף {n} מוצרים',
   paperTitle:'🎨 צבע הפנקס', paperSub:'כל מי שבמשק הבית יראה את הרשימות על הנייר הזה', paperRow:'צבע הפנקס',
@@ -1065,6 +1114,7 @@ en: {
   collectedN:'collected {n}', whoCollected:'Who collected the most', soundLabel:'Sounds and buzz on check', soundOn:'On', soundOff:'Off',
   hol_rh:'Rosh Hashana', hol_sukkot:'Sukkot', hol_hanukkah:'Hanukkah', hol_tubishvat:'Tu BiShvat', hol_purim:'Purim', hol_pesach:'Passover', hol_shavuot:'Shavuot',
   holToday:'today!', holTomorrow:'tomorrow', holInDays:'in {n} days', usualH:'Running low? You usually buy:', usualDays:'{n}d', suggestH:'Quick picks',
+  suggBtn:'Ideas', suggTitle:'Quick add', suggSearch:'Search a product…', suggFav:'For you', suggFavNote:'from what you buy', suggDone:'Done', suggDoneN:'Done · {n} added', suggMore:'{t}: now {n}', suggOnList:'Already on the list',
   storeOrderNote:'🧭 Categories follow the order you walk the store', addedN:'{n} items added', requestedN:'{n} requests sent', nothingNew:'Already on the list',
   voiceBtn:'Add by voice', voiceListening:'🎤 Listening... say a few items, e.g. milk, two tomatoes and cheese', voiceNothing:'Didn’t catch any items. Try again', voiceAddN:'Add {n} items',
   paperTitle:'🎨 Notepad paper', paperSub:'Everyone in the household sees the lists on this paper', paperRow:'Notepad paper',
@@ -1202,7 +1252,7 @@ const CAT_ORDER = ['produce','nuts','bakery','ready','pantry','canned','grains',
 /* "what's new" — bump WHATS_NEW_VERSION and add one new entry at the END of each array whenever
    there's something worth announcing to EXISTING users (not every build, just real features).
    A brand-new user never sees this — they get the full guide instead, and are marked caught-up. */
-const WHATS_NEW_VERSION = 9;
+const WHATS_NEW_VERSION = 10;
 const WHATS_NEW = {
 he: [
   {version:1, items:[
@@ -1258,6 +1308,11 @@ he: [
     'אותיות גדולות בזמן קנייה, והמסך לא נכבה',
     'צבע פנקס לכל משק בית, צליל ורטט קטן בסימון, וחגיגה כשהרשימה נגמרת',
   ]},
+  {version:10, items:[
+    '🧺 חדש: הוספה מהירה! בתוך רשימה לוחצים על "הצעות" ליד כפתור ההוספה, ונפתחת מגירה עם מוצרים לפי קטגוריות: 🥦 ירקות ופירות, 🥛 חלבי, 🍞 מאפים ועוד',
+    'לחיצה על מוצר מוסיפה אותו לרשימה, ולחיצה נוספת מוסיפה עוד אחד (×2)',
+    '⭐ "בשבילך": המוצרים שאתם קונים הכי הרבה, ממש בהישג יד, ויש גם חיפוש',
+  ]},
 ],
 en: [
   {version:1, items:[
@@ -1312,6 +1367,11 @@ en: [
     'Categories arrange themselves in the order you walk the store',
     'Big print while shopping, and the screen stays on',
     'Notepad paper per household, a little tick and buzz on check, and a celebration when the list is done',
+  ]},
+  {version:10, items:[
+    '🧺 New: quick add! Inside a list, tap "Ideas" next to the add button for a drawer of products by category: 🥦 produce, 🥛 dairy, 🍞 bakery and more',
+    'Tap a product to add it to the list, tap again for one more (×2)',
+    '⭐ "For you": the things you buy most, right at hand, plus search',
   ]},
 ],
 };
@@ -1615,7 +1675,7 @@ function guess(text){
 let pendingConfirmCancel=null;
 function openSheet(html){ $('sheet').innerHTML = html; $('sheet').hidden=false; $('shade').hidden=false; }
 function closeSheet(){
-  $('sheet').hidden=true; $('shade').hidden=true; $('sheet').innerHTML='';
+  $('sheet').hidden=true; $('shade').hidden=true; $('sheet').innerHTML=''; $('sheet').classList.remove('sugg-sheet');
   if(pendingConfirmCancel){ const c=pendingConfirmCancel; pendingConfirmCancel=null; c(); }
 }
 // Android WebView: calling focus() in the same tick that un-hides a field (a freshly opened sheet,
@@ -3200,6 +3260,7 @@ function paintListChrome(){
   const fabLabel=canEdit()?t('fabAdd'):t('fabRequest');
   $('fab-add-label').textContent=fabLabel;
   $('fab-add').setAttribute('aria-label',fabLabel);
+  $('fab-sugg-label').textContent=t('suggBtn');
   paintPeople();
   paintTop();
 }
@@ -3752,6 +3813,7 @@ function openAddSheet(){
   CS.focusField('item-input');
 }
 $('fab-add').addEventListener('click',openAddSheet);
+$('fab-sugg').addEventListener('click',()=>openSuggSheet());
 
 /* manual category changes (drag into another card, or the edit sheet's picker). An item someone put in
    "Other" by hand gets a marker emoji (🛒 + an invisible variation selector, looks identical) so the
@@ -4204,6 +4266,110 @@ function paintAddSheetExtras(){
   box.hidden=!chips.length;
   box.innerHTML=chips.length?`<p class="sugg-h">${esc(CS.t('suggestH'))}</p><div class="sugg">${chips.map(c=>`<button type="button" class="chip" data-sugg="${esc(c.text)}"><span aria-hidden="true">${esc(c.tag)}</span> ${esc(c.text)}</button>`).join('')}</div>`:'';
   box.querySelectorAll('[data-sugg]').forEach(b=>b.onclick=()=>{ if(addTextItem(b.dataset.sugg,'')){ if(online) flushQueue(); toast(CS.t(canEdit()?'itemAdded':'itemRequested')); } b.remove(); if(!box.querySelector('[data-sugg]')) box.hidden=true; });
+}
+
+// --- quick-add drawer: suggested products by category; a tap adds it, another tap raises the amount ---
+const SUGG_CATALOG=[
+  ['produce',140,[['עגבניות','🍅'],['מלפפונים','🥒'],['בצל','🧅'],['תפוחי אדמה','🥔'],['גזר','🥕'],['פלפל אדום','🫑'],['חסה','🥬'],['לימון','🍋'],['אבוקדו','🥑'],['שום','🧄'],['קישואים','🥒'],['חציל','🍆'],['פטרוזיליה','🌿'],['כוסברה','🌿'],['בננות','🍌'],['תפוחים','🍎'],['תפוזים','🍊'],['ענבים','🍇'],['תותים','🍓'],['אבטיח','🍉']]],
+  ['bakery',35,[['לחם לבן','🍞'],['לחם מלא','🍞'],['פיתות','🫓'],['לחמניות','🥯'],['חלה','🍞'],['באגט','🥖'],['קרואסון','🥐'],['טורטיות','🫓']]],
+  ['dairy',205,[['חלב','🥛'],['ביצים','🥚'],['גבינה לבנה','🧀'],['קוטג׳','🧀'],['גבינה צהובה','🧀'],['יוגורט','🥣'],['חמאה','🧈'],['שמנת מתוקה','🥛'],['שמנת חמוצה','🥛'],['לבנה','🥣'],['מעדנים','🍮'],['שוקו','🍫']]],
+  ['meat',355,[['חזה עוף','🍗'],['שניצל','🍗'],['כרעיים','🍗'],['פרגיות','🍗'],['בשר טחון','🥩'],['סטייק','🥩'],['נקניקיות','🌭'],['סלמון','🐟']]],
+  ['pantry',28,[['אורז','🍚'],['פסטה','🍝'],['קוסקוס','🍚'],['עדשים','🫘'],['טונה','🐟'],['תירס','🌽'],['רסק עגבניות','🥫'],['שמן','🫒'],['קמח','🌾'],['סוכר','🍬'],['מלח','🧂'],['טחינה','🥣']]],
+  ['breakfast',25,[['קפה','☕'],['תה','🍵'],['קורנפלקס','🥣'],['ממרח שוקולד','🍫'],['דבש','🍯'],['ריבה','🍓']]],
+  ['snacks',325,[['במבה','🥜'],['ביסלי','🥨'],['שוקולד','🍫'],['עוגיות','🍪'],['צ׳יפס','🍟'],['ופלים','🧇'],['פיצוחים','🥜'],['גלידה','🍦']]],
+  ['beverages',265,[['מים','💧'],['סודה','🫧'],['מיץ','🧃'],['קולה','🥤'],['בירה','🍺'],['יין','🍷']]],
+  ['frozen',190,[['ירקות קפואים','🧊'],['פיצה קפואה','🍕'],['בורקס','🥟'],['אפונה','🫛']]],
+  ['household',172,[['נייר טואלט','🧻'],['מגבות נייר','🧻'],['טישו','🤧'],['סבון כלים','🧽'],['ספוגים','🧽'],['אקונומיקה','🧴'],['שקיות אשפה','🗑️'],['אבקת כביסה','🫧'],['מרכך כביסה','🫧'],['נייר אפייה','📜']]],
+  ['care',285,[['שמפו','🧴'],['סבון גוף','🧼'],['משחת שיניים','🪥'],['מברשות שיניים','🪥'],['דאודורנט','🧴']]],
+  ['baby',215,[['חיתולים','👶'],['מגבונים','🧻']]],
+];
+let suggAdded={}; // normText -> taps in this drawer session
+// "חלב" counts as already on the list when "חלב 3%" is there
+const suggMatch=(itemText,k)=>{ const n=normText(itemText); return n===k || n.startsWith(k+' '); };
+const suggOnList=k=>items.find(i=>i.status!=='checked' && suggMatch(i.text,k));
+function suggForYou(){
+  // the holiday's list first, then what this household buys most often (2+ trips)
+  const out=[], seen=new Set(), push=(text,emo)=>{ const k=normText(text); if(k && !seen.has(k)){ seen.add(k); out.push([text,emo||CS.guess(text).emoji]); } };
+  const hol=upcomingHoliday(); if(hol) hol.items.slice(0,4).forEach(x=>push(x));
+  const by={};
+  hist.rows.forEach(r=>{ const k=normText(r.text); if(!k) return; const o=by[k]||(by[k]={text:r.text,emoji:r.emoji,lists:new Set()}); o.lists.add(r.list_id); });
+  Object.values(by).filter(o=>o.lists.size>=2).sort((a,b)=>b.lists.size-a.lists.size).slice(0,12).forEach(o=>push(o.text,o.emoji));
+  return out.slice(0,12);
+}
+function suggSections(){
+  const t=CS.t, he=CS.lang()==='he', secs=[];
+  const mine=suggForYou();
+  if(mine.length) secs.push({key:'fav',h:45,emo:'⭐',title:t('suggFav'),note:t('suggFavNote'),items:mine});
+  SUGG_CATALOG.forEach(([k,h,list])=>secs.push({key:k,h,emo:CS.CATS[k].emoji,title:he?CS.CATS[k].he:CS.CATS[k].en,items:list}));
+  return secs;
+}
+function suggTile(text,emo,h){
+  const k=normText(text), n=suggAdded[k]||0;
+  const onList=!n && !!suggOnList(k);
+  const cls=n?'added':onList?'inlist':'';
+  return `<button type="button" class="sg-tile ${cls}" style="--h:${h}" data-sg="${esc(text)}"><span class="plus" aria-hidden="true">${n||onList?'✓':'+'}</span>${n>1?`<span class="cnt">×${n}</span>`:''}<span class="em" aria-hidden="true">${esc(emo)}</span>${esc(text)}</button>`;
+}
+function paintSuggBody(){
+  const body=$('sg-body'); if(!body) return;
+  const q=normText(($('sg-q')||{}).value||''), t=CS.t;
+  if(q){
+    const hits=[], seen=new Set();
+    suggSections().forEach(s=>s.items.forEach(([x,e])=>{ const k=normText(x); if(k.includes(q) && !seen.has(k)){ seen.add(k); hits.push(suggTile(x,e,s.h)); } }));
+    const raw=$('sg-q').value.trim();
+    if(!seen.has(q)) hits.push(suggTile(raw,CS.guess(raw).emoji,150));
+    body.innerHTML=`<div class="sg-sec"><div class="sg-grid" style="margin-top:12px">${hits.join('')}</div></div>`;
+  } else {
+    body.innerHTML=suggSections().map(s=>`<div class="sg-sec" data-sec="${s.key}"><h4><span class="e" aria-hidden="true">${s.emo}</span>${esc(s.title)}${s.note?`<small>${esc(s.note)}</small>`:''}</h4><div class="sg-grid">${s.items.map(([x,e])=>suggTile(x,e,s.h)).join('')}</div></div>`).join('');
+  }
+  $('sg-tabs').hidden=!!q;
+}
+function paintSuggDone(){
+  const n=Object.keys(suggAdded).length, b=$('sg-done');
+  if(b) b.textContent=n?CS.t('suggDoneN').replace('{n}',n):CS.t('suggDone');
+}
+function tapSugg(btn){
+  const text=btn.dataset.sg, k=normText(text);
+  const existing=suggOnList(k);
+  if(!existing){
+    if(!addTextItem(text,'')) return;
+    if(online) flushQueue();
+    suggAdded[k]=1;
+    toast(CS.t(canEdit()?'itemAdded':'itemRequested'));
+  } else if(canEdit() && (existing.qty==null || existing.qty==='' || /^\d+$/.test(String(existing.qty).trim()))){
+    // already there: one more of it
+    const prev={qty:existing.qty}, qty=String((parseInt(existing.qty,10)||1)+1);
+    existing.qty=qty; paintItems(); saveItemPatch(existing.id,{qty},prev);
+    suggAdded[k]=parseInt(qty,10);
+    toast(CS.t('suggMore').replace('{t}',existing.text).replace('{n}',qty));
+  } else { toast(CS.t('suggOnList')); return; }
+  paintSuggBody(); paintSuggDone(); paintExtrasSoon();
+  const again=$('sg-body').querySelector(`[data-sg="${CSS.escape(text)}"]`); if(again) again.classList.add('pop');
+}
+function openSuggSheet(){
+  if(!listId || listStatus!=='open') return;
+  const t=CS.t; suggAdded={};
+  const secs=suggSections();
+  openSheet(`<div class="sg-grab" aria-hidden="true"></div>
+    <div class="sg-top"><h3><span class="e" aria-hidden="true">🧺</span>${esc(t('suggTitle'))}</h3><button type="button" class="sg-done" id="sg-done" data-act="sheet-close"></button></div>
+    <label class="sg-search"><span aria-hidden="true">🔍</span><input id="sg-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(t('suggSearch'))}"></label>
+    <div class="sg-tabs" id="sg-tabs">${secs.map((s,i)=>`<button type="button" class="sg-tab${i?'':' on'}" style="--h:${s.h}" data-tab-sec="${s.key}"><span class="e" aria-hidden="true">${s.emo}</span>${esc(s.title)}</button>`).join('')}</div>
+    <div class="sg-body" id="sg-body"></div>`);
+  $('sheet').classList.add('sugg-sheet');
+  paintSuggBody(); paintSuggDone();
+  const body=$('sg-body'), tabs=$('sg-tabs');
+  body.addEventListener('click',e=>{ const b=e.target.closest('[data-sg]'); if(b) tapSugg(b); });
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('[data-tab-sec]'); if(!b) return;
+    const sec=body.querySelector(`[data-sec="${b.dataset.tabSec}"]`);
+    if(sec) body.scrollTo({top:sec.offsetTop-body.offsetTop,behavior:'smooth'});
+  });
+  body.addEventListener('scroll',()=>{
+    if(tabs.hidden) return;
+    let cur=null; body.querySelectorAll('[data-sec]').forEach(s=>{ if(s.offsetTop-body.offsetTop<=body.scrollTop+30) cur=s.dataset.sec; });
+    tabs.querySelectorAll('.sg-tab').forEach(b=>{ const on=b.dataset.tabSec===cur; if(on!==b.classList.contains('on')){ b.classList.toggle('on',on); if(on) b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'}); } });
+  },{passive:true});
+  $('sg-q').addEventListener('input',paintSuggBody);
+  $('sg-q').addEventListener('keydown',e=>{ if(e.key==='Enter'){ const v=e.target.value.trim(); if(v){ const b=body.querySelector(`[data-sg="${CSS.escape(v)}"]`)||body.querySelector('[data-sg]'); if(b) tapSugg(b); e.target.value=''; paintSuggBody(); } } });
 }
 
 // --- the household's notepad paper (owner picks; everyone sees it) ---
