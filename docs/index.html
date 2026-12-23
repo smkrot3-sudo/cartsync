@@ -688,7 +688,7 @@ body[data-screen="lists"] .sec-h{color:var(--fg)}
 .pad .item.ro{padding-inline-start:60px}
 @media (max-width:360px){.avatar{width:26px;height:26px;font-size:.75rem}}
 /* quick-add drawer: suggested products by category, tap to add */
-.fab-sugg{position:fixed;inset-inline-start:max(16px,calc((100vw - 560px) / 2 + 16px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--accent-soft);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;font-size:.95rem;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+.fab-sugg{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin:14px 0 6px;padding:0 16px;border-radius:16px;border:1.5px dashed var(--accent);background:var(--accent-soft);color:var(--fg);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 .fab-sugg .e,.fab-sugg .dots{font-family:var(--emoji)}
 .fab-sugg .e{font-size:1.15rem} .fab-sugg .dots{font-size:.92rem;opacity:.9;letter-spacing:1px}
 #view-main.readonly .fab-sugg,body.item-dragging .fab-sugg,body.shop-mode .fab-sugg{display:none}
@@ -904,10 +904,10 @@ body[data-screen="lists"] .sec-h{color:var(--fg)}
         <li><span class="e" style="font-size:2.4rem">🧺</span><span id="empty-text">הרשימה ריקה. מה חסר בבית?</span></li>
       </ul>
     </div>
+    <button class="fab-sugg" id="fab-sugg" type="button"><span class="e" aria-hidden="true">🧺</span><span id="fab-sugg-label">הצעות</span><span class="dots" aria-hidden="true">🥦🥛🍞</span></button>
     <button class="btn ghost wide" id="list-finish" hidden>✅ סיום קניות</button>
 
     <button class="fab" id="fab-add" aria-label="הוסף לרשימה"><svg class="lc" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span class="fab-label" id="fab-add-label"></span></button>
-    <button class="fab-sugg" id="fab-sugg" type="button"><span class="e" aria-hidden="true">🧺</span><span id="fab-sugg-label">הצעות</span><span class="dots" aria-hidden="true">🥦🥛🍞</span></button>
   </section>
 
   <nav class="tabbar" id="tabbar" hidden>
